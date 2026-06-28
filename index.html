@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Kalkulus KELOMPOK 1- Scrapbook Edition</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* --- THEME STYLING (Y2K / RETRO TECH SCRAPBOOK) --- */
+        body { 
+            font-family: 'Courier New', Courier, monospace, sans-serif; 
+            background: #fdf6e2; 
+            background-image: radial-gradient(#e5dcc5 15%, transparent 15%);
+            background-size: 20px 20px;
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .scrapbook-card { 
+            background: #ffffff; 
+            padding: 35px 30px 25px 30px; 
+            border-radius: 24px; 
+            border: 4px solid #1e1e1e; 
+            box-shadow: 8px 8px 0px #1e1e1e; 
+            width: 100%; 
+            max-width: 580px; 
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Dekorasi Sticker Doodle */
+        .sticker {
+            position: absolute;
+            background: #ffde4d;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            border: 2px solid #1e1e1e;
+            border-radius: 8px;
+            box-shadow: 2px 2px 0px #1e1e1e;
+            z-index: 10;
+        }
+        .sticker-kelompok { top: 15px; left: 20px; background: #4ed99c; color: #1e1e1e; transform: rotate(-8deg); font-size: 12px; }
+        .sticker-trpl { top: 15px; right: 20px; background: #ff4e88; color: white; transform: rotate(5deg); }
+        .sticker-math { bottom: 45px; left: 25px; background: #6eacda; color: white; transform: rotate(-4deg); }
+
+        h2 { 
+            font-size: 26px; 
+            font-weight: 900; 
+            color: #1e1e1e; 
+            margin-top: 20px;
+            margin-bottom: 25px;
+            border-bottom: 4px dashed #1e1e1e;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            color: #1e1e1e;
+        }
+
+        input, select { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 8px 0; 
+            border: 3px solid #1e1e1e; 
+            border-radius: 12px; 
+            box-sizing: border-box; 
+            font-size: 15px;
+            font-weight: bold;
+            background: #fbfbfb;
+            transition: all 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            background: #fffbdf;
+            box-shadow: 4px 4px 0px #1e1e1e;
+        }
+
+        /* Custom Button Gaya Pop-Out */
+        button { 
+            width: 100%; 
+            padding: 15px; 
+            background: #4ed99c; 
+            color: #1e1e1e; 
+            border: 3px solid #1e1e1e; 
+            border-radius: 14px; 
+            cursor: pointer; 
+            font-size: 16px;
+            font-weight: 900; 
+            margin-top: 20px; 
+            box-shadow: 4px 4px 0px #1e1e1e;
+            transition: all 0.1s ease-in-out;
+        }
+        button:hover { 
+            background: #39c085; 
+        }
+        button:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px #1e1e1e;
+        }
+
+        /* Kotak Hasil Bergaya Memo Papan Tulis */
+        #hasil { 
+            margin-top: 25px; 
+            padding: 20px; 
+            background: #fffaea; 
+            border: 3px solid #1e1e1e; 
+            border-radius: 16px; 
+            box-shadow: 4px 4px 0px #e5dcc5;
+            line-height: 1.8; 
+            font-size: 14px;
+        }
+        .highlight-val {
+            background: #ffde4d;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            border: 1px solid #1e1e1e;
+        }
+
+        .chart-container { 
+            margin-top: 25px; 
+            background: #ffffff;
+            border: 3px solid #1e1e1e;
+            border-radius: 16px;
+            padding: 15px;
+            height: 260px; 
+            position: relative; 
+            box-shadow: 4px 4px 0px #1e1e1e;
+        }
+
+        .footer-tag {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="scrapbook-card">
+    <!-- Sticker Aesthetic -->
+    <div class="sticker sticker-kelompok">🚀 KELOMPOK 1</div>
+    <div class="sticker sticker-trpl">✦ TRPL C ✦</div>
+    <div class="sticker sticker-math">∫ KALKULUS</div>
+
+    <h2>🛠️ Kalkulator: Fungsi & Perubahan</h2>
+    
+    <label>Pilih Tipe Fungsi:</label>
+    <select id="tipe">
+        <option value="linear">Garis Lurus (Linear)</option>
+        <option value="kuadrat">Kurva Melengkung (Kuadratik)</option>
+    </select>
+    
+    <div id="inputLinear">
+        <label>Atur Nilai a (Gradien / Kemiringan):</label>
+        <input type="number" id="linA" value="2">
+        <label>Atur Nilai b (Konstanta Awal):</label>
+        <input type="number" id="linB" value="3">
+    </div>
+    
+    <div id="inputKuadrat" style="display:none;">
+        <label>Nilai Koefisien Kuadrat (a):</label>
+        <input type="number" id="kuadA" value="1">
+        <label>Nilai Koefisien Linear (b):</label>
+        <input type="number" id="kuadB" value="2">
+        <label>Nilai Konstanta Sisa (c):</label>
+        <input type="number" id="kuadC" value="1">
+    </div>
+
+    <label>Tentukan Titik Uji (x):</label>
+    <input type="number" id="xVal" value="2">
+    
+    <button onclick="hitung()">Kalkulasi Sistem & Komputasi 🚀</button>
+    
+    <div id="hasil">Silakan input angka di atas lalu klik tombol untuk menganalisis!</div>
+    
+    <div class="chart-container">
+        <canvas id="grafik"></canvas>
+    </div>
+
+    <!-- Footer Tag Kelompok -->
+    <div class="footer-tag">Crafted by Kelompok 1</div>
+</div>
+
+<script>
+let chart;
+
+function sesuaikanInput() {
+    const tipe = document.getElementById('tipe').value;
+    document.getElementById('inputLinear').style.display = tipe === 'linear' ? 'block' : 'none';
+    document.getElementById('inputKuadrat').style.display = tipe === 'kuadrat' ? 'block' : 'none';
+}
+document.getElementById('tipe').onchange = sesuaikanInput;
+
+function hitung() {
+    const tipe = document.getElementById('tipe').value;
+    const x = parseFloat(document.getElementById('xVal').value);
+    let f, gradien, penjelasanSensitivitas;
+    
+    if(tipe === 'linear') {
+        const a = parseFloat(document.getElementById('linA').value);
+        const b = parseFloat(document.getElementById('linB').value);
+        f = (val) => a * val + b;
+        gradien = a;
+        penjelasanSensitivitas = "Karena fungsinya linear, tingkat kesensitifan sistem bakal <span class='highlight-val'>selalu konstan</span> di angka berapa pun nilai x-nya.";
+    } else {
+        const a = parseFloat(document.getElementById('kuadA').value);
+        const b = parseFloat(document.getElementById('kuadB').value);
+        const c = parseFloat(document.getElementById('kuadC').value);
+        f = (val) => a * val * val + b * val + c;
+        
+        // Analisis Numerik Sederhana dengan Delta Kecil (h)
+        const h = 0.001;
+        gradien = (f(x + h) - f(x)) / h;
+        penjelasanSensitivitas = "Karena grafiknya kuadratik, nilai sensitivitasnya <span class='highlight-val'>berubah-ubah</span> tergantung posisi x yang diuji.";
+    }
+
+    // Penentuan arah pergerakan grafik / interpretasi perubahan
+    let arahGrafik = "STABIL (Tidak ada perubahan)";
+    if (gradien > 0) {
+        arahGrafik = "NAIK KANAN (Perubahan Positif)";
+    } else if (gradien < 0) {
+        arahGrafik = "TURUN KANAN (Perubahan Negatif)";
+    }
+
+    // Teks hasil yang santai tapi mendidik
+    document.getElementById('hasil').innerHTML = `
+        📌 <b>Hasil Pemetaan (Range):</b> f(${x}) = <span class='highlight-val'>${f(x).toFixed(2)}</span><br>
+        📈 <b>Gradien / Kemiringan Kurva:</b> <span class='highlight-val'>${gradien.toFixed(2)}</span><br>
+        🧭 <b>Arah Grafik Saat Ini:</b> ${arahGrafik}<br>
+        💡 <b>Analisis Sensitivitas:</b> ${penjelasanSensitivitas}
+    `;
+    
+    // Bikin sebaran titik data grafik biar melengkung smooth
+    const labels = [];
+    const data = [];
+    for (let i = -6; i <= 6; i++) {
+        let koordinatX = x + (i * 0.5);
+        labels.push(koordinatX.toFixed(1));
+        data.push(f(koordinatX));
+    }
+    
+    // Setup Tampilan Chart.js biar senada dengan tema retro
+    if(chart) chart.destroy();
+    chart = new Chart(document.getElementById('grafik'), {
+        type: 'line',
+        data: { 
+            labels, 
+            datasets: [{ 
+                label: `Tren Perubahan Kurva di sekitar x = ${x}`, 
+                data, 
+                borderColor: '#1e1e1e',
+                borderWidth: 3,
+                backgroundColor: 'rgba(255, 222, 77, 0.4)',
+                tension: 0.3,
+                fill: true,
+                pointBackgroundColor: '#ff4e88',
+                pointBorderColor: '#1e1e1e',
+                pointBorderWidth: 2
+            }] 
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { font: { weight: 'bold', family: 'Courier New' }, color: '#1e1e1e' } }
+            },
+            scales: {
+                x: { grid: { color: '#e5dcc5' }, ticks: { color: '#1e1e1e', font: { family: 'Courier New', weight: 'bold' } } },
+                y: { grid: { color: '#e5dcc5' }, ticks: { color: '#1e1e1e', font: { family: 'Courier New', weight: 'bold' } } }
+            }
+        }
+    });
+}
+
+// Inisialisasi awal
+sesuaikanInput();
+hitung();
+</script>
+</body>
+</html>
